@@ -1,3 +1,7 @@
+// Agitar — extensión para Entia
+// © 2026 Moonlight
+// SPDX-License-Identifier: MIT
+
 #ifndef GIFINFO_H
 #define GIFINFO_H
 

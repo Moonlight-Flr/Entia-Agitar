@@ -1,3 +1,7 @@
+// Agitar — extensión para Entia
+// © 2026 Moonlight
+// SPDX-License-Identifier: MIT
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -51,7 +55,8 @@ static void ListGifs(void)
 #if defined(_WIN32)
     char    pattern[PATH_MAX_LEN];
     wchar_t wpattern[PATH_MAX_LEN];
-    snprintf(pattern, sizeof pattern, "%s*.gif", folder);
+    int len = snprintf(pattern, sizeof pattern, "%s*.gif", folder);
+    if (len < 0 || len >= (int)sizeof pattern) return;   // ruta demasiado larga
     if (!MultiByteToWideChar(CP_UTF8, 0, pattern, -1, wpattern, PATH_MAX_LEN)) return;
     WIN32_FIND_DATAW found;
     HANDLE h = FindFirstFileW(wpattern, &found);

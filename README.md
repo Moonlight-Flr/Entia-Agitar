@@ -1,4 +1,7 @@
-# Agitar — extensión para Entia
+# Entia-Agitar
+
+Extensión para [Entia](https://github.com/Moonlight-Flr/Entia), el editor de diagramas
+entidad-relación.
 
 Al **agitar la ventana** de Entia sale un GIF de la carpeta `gifs` mientras se agita, y se
 queda unos 4 segundos al dejar de agitarla. Si hay varios, se van turnando (por orden
@@ -20,16 +23,23 @@ Por ahora solo funciona en Windows.
 
 ## Instalar
 
-Con Entia cerrado, copiar en la carpeta `extensiones` (junto a `Entia.exe`):
+1. Descarga el `.zip` de la última versión en
+   [Releases](https://github.com/Moonlight-Flr/Entia-Agitar/releases). Trae `extension.dll` ya
+   compilada y la carpeta `gifs` vacía.
+2. Con Entia cerrado, copia la carpeta `agitar` dentro de la carpeta `extensiones` (junto a
+   `Entia.exe`; si no existe, Entia la crea la primera vez que se abre):
 
 ```
 extensiones/
     agitar/
-        extension.dll    (de build/, después de compilar)
+        extension.dll
         gifs/            ← tus GIF (.gif)
 ```
 
-Para quitarla, borrar la carpeta `agitar` (con Entia cerrado). No depende de ninguna otra
+3. Pon tus GIF en `gifs` y abre Entia. Los botones salen en la pestaña Opciones, y la extensión
+   aparece en Ayuda > Acerca de.
+
+Para quitarla, borra la carpeta `agitar` (con Entia cerrado). No depende de ninguna otra
 extensión.
 
 ## GIF
@@ -43,5 +53,19 @@ extensión.
 
 ## Compilar
 
-Proyecto aparte (CMake + MinGW, igual que Entia). Queda `build/extension.dll`.
-Necesita `src/entia_extension.h` de Entia (versión 1 de la interfaz de extensiones).
+Igual que Entia: [MSYS2](https://www.msys2.org/) con UCRT64 (GCC, CMake y Ninja). Desde la
+terminal UCRT64, en la carpeta del proyecto:
+
+```
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+```
+
+Queda `build/extension.dll`. `src/entia_extension.h` es una copia del de Entia (versión 1 de la
+interfaz de extensiones): si Entia lo cambia, hay que copiar el nuevo.
+
+## Licencia
+
+Software libre bajo la [licencia MIT](LICENSE). © 2026 Moonlight
+
+La extensión no trae ningún GIF: los que pongas son cosa tuya (y de sus autores).

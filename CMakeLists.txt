@@ -9,7 +9,7 @@ set(CMAKE_C_STANDARD 11)
 
 # La extensión: una biblioteca llamada exactamente "extension" (extension.dll / extension.so).
 # Al compilar queda en build/extension.dll; se instala a mano (ver README.md)
-add_library(extension SHARED src/agitar.c src/gifanim.c src/gifinfo.c)
+add_library(extension SHARED src/agitar.c src/gifanim.c src/gifdecode.c)
 set_target_properties(extension PROPERTIES
     PREFIX ""
     OUTPUT_NAME "extension"
@@ -17,7 +17,7 @@ set_target_properties(extension PROPERTIES
 target_compile_options(extension PRIVATE -Wall -Wextra)
 
 if(WIN32)
-    target_link_libraries(extension PRIVATE user32 gdi32)
+    target_link_libraries(extension PRIVATE user32 gdi32 comdlg32)
     target_link_options(extension PRIVATE -static-libgcc)   # sin depender de otras .dll
 else()
     target_link_libraries(extension PRIVATE m)
